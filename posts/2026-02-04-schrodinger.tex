@@ -1,0 +1,110 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+
+\title{슈뢰딩거 방정식}
+
+\begin{document}
+
+\section{서론}
+
+양자역학의 핵심인 슈뢰딩거 방정식을 살펴보자. 이 방정식은 양자 시스템의 파동함수가 시간에 따라 어떻게 변화하는지를 기술한다.
+
+\section{시간 의존 슈뢰딩거 방정식}
+
+파동함수 $\psi(\vb{r}, t)$의 시간 발전은 다음과 같이 주어진다:
+
+\begin{equation}
+    i\hbar \pdv{\psi}{t} = \hat{H} \psi
+\end{equation}
+
+여기서 $\hat{H}$는 해밀토니안 연산자로, 비상대론적인 경우:
+
+\begin{equation}
+    \hat{H} = -\frac{\hbar^2}{2m}\laplacian + V(\vb{r})
+\end{equation}
+
+\section{시간 독립 슈뢰딩거 방정식}
+
+정상 상태(stationary state)를 찾기 위해 $\psi(\vb{r}, t) = \phi(\vb{r})e^{-iEt/\hbar}$로 분리하면:
+
+\begin{equation}
+    \hat{H}\phi(\vb{r}) = E\phi(\vb{r})
+\end{equation}
+
+이는 해밀토니안의 고유값 문제다.
+
+\section{1차원 무한 퍼텐셜 우물}
+
+$0 < x < L$ 구간에서 $V = 0$이고, 그 외에서 $V = \infty$인 경우를 생각하자.
+
+경계 조건 $\psi(0) = \psi(L) = 0$을 만족하는 해:
+
+\begin{equation}
+    \psi_n(x) = \sqrt{\frac{2}{L}} \sin\pqty{\frac{n\pi x}{L}}
+\end{equation}
+
+에너지 고유값:
+
+\begin{equation}
+    E_n = \frac{n^2 \pi^2 \hbar^2}{2mL^2}, \quad n = 1, 2, 3, \ldots
+\end{equation}
+
+\section{브라-켓 표기법}
+
+디랙의 브라-켓 표기법을 사용하면 양자역학을 더 간결하게 표현할 수 있다.
+
+\begin{itemize}
+    \item 상태 벡터 (켓): $\ket{\psi}$
+    \item 켓의 쌍대 (브라): $\bra{\psi}$
+    \item 내적: $\braket{\phi|\psi} = \int \phi^*(\vb{r}) \psi(\vb{r}) \dd{\vb{r}}$
+    \item 기댓값: $\expval{\hat{A}} = \mel{\psi}{\hat{A}}{\psi}$
+\end{itemize}
+
+완전성 관계:
+
+\begin{equation}
+    \sum_n \ket{n}\bra{n} = \mathbb{1}
+\end{equation}
+
+\section{불확정성 원리}
+
+위치와 운동량 연산자의 교환자:
+
+\begin{equation}
+    \comm{\hat{x}}{\hat{p}} = i\hbar
+\end{equation}
+
+이로부터 하이젠베르크 불확정성 원리가 유도된다:
+
+\begin{equation}
+    \Delta x \cdot \Delta p \geq \frac{\hbar}{2}
+\end{equation}
+
+일반화된 불확정성 관계:
+
+\begin{equation}
+    \sigma_A \sigma_B \geq \frac{1}{2}\abs{\expval{\comm{\hat{A}}{\hat{B}}}}
+\end{equation}
+
+\section{1차원 조화진동자}
+
+조화진동자 해밀토니안:
+
+\begin{equation}
+    \hat{H} = \frac{\hat{p}^2}{2m} + \frac{1}{2}m\omega^2 \hat{x}^2
+\end{equation}
+
+사다리 연산자를 정의하면:
+
+\begin{align}
+    \hat{a} &= \sqrt{\frac{m\omega}{2\hbar}}\pqty{\hat{x} + \frac{i\hat{p}}{m\omega}} \\
+    \hat{a}^\dagger &= \sqrt{\frac{m\omega}{2\hbar}}\pqty{\hat{x} - \frac{i\hat{p}}{m\omega}}
+\end{align}
+
+에너지 고유값:
+
+\begin{equation}
+    E_n = \hbar\omega\pqty{n + \frac{1}{2}}, \quad n = 0, 1, 2, \ldots
+\end{equation}
+
+\end{document}
